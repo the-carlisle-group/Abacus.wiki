@@ -1,3 +1,3 @@
-# CSS
+The  `CSS.ThorntonMelon` function  creates (mostly) classless CSS to display semantic HTML.
 
-Classless CSS...
+The only exceptiion is a class to right justify the column of a table.   
