@@ -1,7 +1,3 @@
-# HTML
-
-## Getting Started
-
 The following code assumes the HTML API is instantiated as H, that is:
 
 ~~~
