@@ -85,10 +85,13 @@ I generally break my rules for embedded assignment and reusing variable names wh
      r.padding←'1em 2em' 
      s,←r←NewRule 'code'
      r.font_family←'APL385 Unicode'
+     r.background_color←⍵.CodeBackgroundColor
      s
 }
 ~~~
 
-Often the right argument to a function like this will be a namespace containing, say, a theme, which is then used to specify many of the property values in the style sheet. 
+Often the right argument to a function like this will be a namespace containing, say, a theme, which is then used to specify many of the property values in the style sheet.
+
+
 
        
