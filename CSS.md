@@ -35,4 +35,36 @@ h2,h3 {
 }                    
 ~~~
 
+Rules may be nested by providing the parent rule as a left argument:
+
+~~~
+      pr←H.NewRule '@media print'
+      r←pr H.NewRule 'p' 
+      r.font+size←'10px'
+      H.ComposeRules pr 
+@media print {                                            
+
+    p {                                                   
+        font-size: 10px;                                  
+    }                                                     
+} 
+~~~ 
+
+I generally break my rules for embedded assignment and reusing variable names when constructing style sheets, typically doing something like:
+
+~~~
+   CreateStyleSheet←{
+     s←⍬
+     s,←r←NewRule 'p' 
+     r.padding←'1em 2em' 
+     s,←r←NewRule 'code'
+     r.font_family←'APL385 Unicode'
+     s
+}
+~~~
+
+Often the right argument to a function like this will be a namespace containing, say, a theme, which is then used to specify many of the property values in the style sheet. 
+
+
+
        
