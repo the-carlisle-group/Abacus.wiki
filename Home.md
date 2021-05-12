@@ -1,1 +1,1 @@
-Welcome to the HTML wiki!
+The HTML project provides a light-weight object model for constructing, parsing, and manipulating HTML, converting Markdown to HTML, and constructing CSS. In addition, 99% percent classless CSS templates for screen and print media are provided to make basic HTML look good.   
