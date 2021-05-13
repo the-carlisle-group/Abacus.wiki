@@ -76,7 +76,7 @@ Child rules may also be directly assigned:
 ~~~
 
 
-I generally break my rules for embedded assignment and reusing variable names when constructing style sheets, typically doing something like:
+I shamelessly ignore my oft-stated opposition to embedded assignment and reusing variable names when constructing style sheets, typically doing something like:
 
 ~~~
    CreateStyleSheet←{
@@ -91,6 +91,39 @@ I generally break my rules for embedded assignment and reusing variable names wh
 ~~~
 
 Often the right argument to a function like this will be a namespace containing, say, a theme, which is then used to specify many of the property values in the style sheet.
+
+A style sheet may be embedded in an HTLM document by specifying a `Style` property in the `html` element of the DOM. The Style property may 
+be specified as a string (usually the result of `ComposeRules`) or an array of rule objects. The DOM2HTML function will compose the array of styles and create a style element under the head element when composing the HTML:
+
+~~~
+     H←#.HTML.Main
+     r1←H.NewRule 'p'
+     r1.Border←0
+     r2←H.NewRule 'Body'
+     r2.padding←0
+     d←H.New 'html'
+     h←d H.New 'head'
+     b←d H.New 'body'
+     p←b H.New 'p' 'Hello world!'
+     d.Style←r1 r2 
+     H.DOM2HTML d
+<!DOCTYPE html>        
+<html>                 
+  <head>               
+    <style>            
+      p {                    
+          border: 0;         
+      }                      
+      body {                 
+          padding: 0;        
+      }                      
+    </style>
+  </head>    
+  <body>               
+    <p>Hello world!</p>
+  </body>              
+</html> 
+~~~ 
 
 
 
