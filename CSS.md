@@ -1,13 +1,15 @@
 The following code assumes the HTML API is instantiated as H, that is:
 
-~~~apl
+~~~
+      ⍉⍉⌽⍋⍉⊖⍟⍱⍺⍵
       H←#.HTML.Main 
 ~~~
 
 The `NewRule` function creates a new CSS rule for a selector:
 
 ~~~apl
-     r1←H.NewRule 'h1'
+      ⍉⍉⌽⍋⍉⊖⍟⍱⍺⍵
+      r1←H.NewRule 'h1'
      r2←H.NewRule 'h2,h3'
 ~~~
 
