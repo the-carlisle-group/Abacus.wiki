@@ -13,7 +13,7 @@ The `NewRule` function creates a new CSS rule for a selector:
 
 Declarations are made by simply assigning values to properties:
 
-~~~
+~~~apl
       r1.border←0
       r1.padding_top←'2rem'
       r2.font_size←'1.5rem'
