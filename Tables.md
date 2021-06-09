@@ -29,7 +29,6 @@ function takes a matrix of cell values (text vectors) and optional header and fo
     </tr>           
   </tbody>          
 </table>            
-Saved: #.HTML.Main.DOM2HTML
 ~~~ 
 
 Once the table is created as a DOM object, additional helper functions may be used to extract sets of cell (`td` and `th`) elements: 
