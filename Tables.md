@@ -40,4 +40,5 @@ Once the table is created as a DOM object, additional helper functions may be us
       b.class←(⍴b)⍴'left' 'right' 'right'
 ~~~
 
-Helper functions include `Cells`, 'BodyCells'
+Helper functions include [`Cells`] (https://github.com/the-carlisle-group/HTML/blob/master/APLSource/Main/BodyCells.aplf)
+, `BodyCells`, `HeaderCells`, and `FooterCells`. These functions all return matrices of `td` and `th` elements. 
