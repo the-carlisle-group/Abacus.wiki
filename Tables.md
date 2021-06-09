@@ -45,3 +45,5 @@ Helper functions include [`Cells`](https://github.com/the-carlisle-group/HTML/bl
 , [`HeaderCells`](https://github.com/the-carlisle-group/HTML/blob/master/APLSource/Main/HeaderCells.aplf)
 , and [`FooterCells`](https://github.com/the-carlisle-group/HTML/blob/master/APLSource/Main/FooterCells.aplf).
  These functions all return matrices of `td` and `th` elements. 
+
+> Header and footer cells, usually specified as vectors rather than matrices, will always return matrices.
