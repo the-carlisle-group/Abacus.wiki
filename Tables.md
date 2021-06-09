@@ -1,4 +1,4 @@
-Special function are provided for constructing HTML tables. 
+Special functions are provided for constructing HTML tables. 
 
 The [`NewTable`](https://github.com/the-carlisle-group/HTML/blob/master/APLSource/Main/NewTable.aplf)
 function takes a matrix of cell values (text vectors) and optional header and footer values, and produces a table:
