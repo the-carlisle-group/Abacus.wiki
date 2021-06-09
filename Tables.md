@@ -1,6 +1,7 @@
 Special function are provided for constructing HTML tables. 
 
-The NewTable function takes a matrix of cell values (text vectors) and optional header and footer values, and produces a table:
+The [`NewTable`](https://github.com/the-carlisle-group/HTML/blob/master/APLSource/Main/NewTable.aplf)
+function takes a matrix of cell values (text vectors) and optional header and footer values, and produces a table:
 
 ~~~
       d←2 3⍴'One' 'Two' 'Three' 'Four' 'Five' 'Six'
