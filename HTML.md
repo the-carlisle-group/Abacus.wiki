@@ -135,6 +135,25 @@ to an element:
 </html>
 ~~~ 
 
+## Preformatted Text and Preformatted HTML 
+
+The `DOM2HTML` function produces formatted HTML. A side effect of this is the removal of extraneous whitespace and newlines.
+This is undesirable for text in pre elements (and perhaps certain other elements). The `EncodePre` function temporarily encodes text that is later decoded by the `DOM2HTML` function, so that whitespace and newlines are preserved exactly as written.
+
+Preformatted HTML text may be inserted by enclosing. For example:
+
+~~~
+      DOM2HTML New 'p' (⊂⊂'This is a <em>bold</em> word')
+<p>This is a <em>bold</em> word</p>
+~~~
+
+Note the use `enclose (⊂)` twice. If the string is not enclosed the result will have ampersand encoded values:
+
+~~~  
+      DOM2HTML New 'p' ('This is a <em>bold</em> word')
+<p>This is a &lt;em&gt;bold&lt;/em&gt; word</p>
+~~~  
+
 ## Working with the DOM
 
 Once an HTML document (or any element, usually with children) is created, the 
