@@ -1,0 +1,45 @@
+The HTML project contains a light framework for working with the HTML Renderer.
+In the following code, H is reference to the HTML API (`#.HTML.MAIN`),
+and `HR` is reference to the HTMLRenderer API (`#.HTML.HTMLRenderer`)
+
+A new instance of the HTMLRenderer is created using the `HR.New` function:
+
+~~~
+hr←p HR.New ''  
+~~~
+
+The left argument is the parent.  No callback should be assigned to the HTMLRenderer's HTTPRequest method.
+Instead, assign APL functions to the OnClick property (or other events) of HTML elements: 
+
+~~~
+      ...
+      b←h H.New 'button'
+      b.id←'b1'
+      b.OnClick←'MyAPLFoo'
+~~~
+
+When this button is clicked, `MyAPLFoo` will be called in APL. Note that this `OnClick` property is part of the framework,
+and should not be confused with the `onclick` attribute which would be handled directly by JavaScript. Note that either `OnClick`
+or `onclick` should be used, but not both.
+
+The callback assigned to OnClick receives a namespace as a right argument containing the following properties:
+
+|Property| Description|
+|========|=============|
+|HTMLRenderer  | The object instance|
+|Event         | The name of the event (e.g.: click)|         
+|Element
+               
+|RequestContent| 
+|||
+|||
+|||
+|||
+ 
+
+  
+ 
+
+
+
+
