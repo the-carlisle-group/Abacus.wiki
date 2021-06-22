@@ -32,7 +32,22 @@ The callback assigned to OnClick receives a namespace as a right argument contai
 |Id            | The id of the element|
 |Name          | The name of the |
                
-The argument namespace is also....
+The callback function may directly make changes to the HTML page by calling the HTMLRenderer.ExecuteJavaScript,
+or any of a variety of utility functions including HR.SetClassById, SetInnerHTMLbyID., etc. 
+
+The callback function must return a result of either 0 or namespace.
+If the result is 0, or an empty namespace, no action will be taken by JavaScript in the browser when the response is sent.
+If, however, 
+
+InnerHTML  Name value pair(s) of CSS selector and HTML
+OuterHTML  Name value pair(s) of CSS selector and HTML
+
+ 
+
+
+
+
+  
 
 
  
