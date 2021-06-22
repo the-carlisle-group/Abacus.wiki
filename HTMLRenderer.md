@@ -28,13 +28,12 @@ The callback assigned to OnClick receives a namespace as a right argument contai
 |========|=============|
 |HTMLRenderer  | The object instance|
 |Event         | The name of the event (e.g.: click)|         
-|Element
+|Element       | | 
                
-|RequestContent| 
-|||
-|||
-|||
-|||
+
+The argument namespace is also....
+
+
  
 
   
