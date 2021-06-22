@@ -24,13 +24,14 @@ or `onclick` should be used, but not both.
 
 The callback assigned to OnClick receives a namespace as a right argument containing the following properties:
 
-|Property| Description|
-|========|=============|
+|Property|Description|
+|:-----------------|:-----------|
 |HTMLRenderer  | The object instance|
 |Event         | The name of the event (e.g.: click)|         
-|Element       | | 
+|Tag           | The element type 'div', 'p' etc.| 
+|Id            | The id of the element|
+|Name          | The name of the |
                
-
 The argument namespace is also....
 
 
