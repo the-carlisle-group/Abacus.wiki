@@ -37,10 +37,12 @@ or any of a variety of utility functions including HR.SetClassById, SetInnerHTML
 
 The callback function must return a result of either 0 or namespace.
 If the result is 0, or an empty namespace, no action will be taken by JavaScript in the browser when the response is sent.
-If, however, 
+The following 
 
-InnerHTML  Name value pair(s) of CSS selector and HTML
-OuterHTML  Name value pair(s) of CSS selector and HTML
+|Name|Description|Action|
+|:-----|:---------|:------|
+|InnerHTML | Name value pair(s) of CSS selector and HTML | Sets innerHTML of specified elements |  
+|OuterHTML | Name value pair(s) of CSS selector and HTML | Sets outerHTML of specified elements |
 
  
 
