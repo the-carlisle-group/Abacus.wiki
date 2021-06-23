@@ -37,13 +37,15 @@ or any of a variety of utility cover functions including `HR.SetClassById`, `HR.
 
 The callback function must return a result of either 0 or namespace.
 If the result is 0, or an empty namespace, no action will be taken by JavaScript in the browser when the response is sent.
-The following 
+The result may contain zero or more of the following variables, which will trigger associated action back on in the browser:  
 
 |Name|Description|Action|
 |:-----|:---------|:------|
 |InnerHTML | Name value pair(s) of CSS selector and HTML | Sets innerHTML of specified elements |  
 |OuterHTML | Name value pair(s) of CSS selector and HTML | Sets outerHTML of specified elements |
 
+Thus there are two ways for the callback to make changes to the document in the browser: directly using ExecutJavaScript,
+or via the callback function result which is sent as the response to the browser, and then handled by javascript.   
  
 
 
