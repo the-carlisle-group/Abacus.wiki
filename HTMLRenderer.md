@@ -22,7 +22,8 @@ When this button is clicked, `MyAPLFoo` will be called in APL. Note that this `O
 and should not be confused with the `onclick` attribute which would be handled directly by JavaScript. Note that either `OnClick`
 or `onclick` should be used, but not both.
 
-The callback assigned to OnClick receives a namespace as a right argument containing the following properties:
+The APL callback function is expected to be in the same space from which `HR.New` was called,
+and receives as its right argument a namespace containing the following properties:
 
 |Property|Description|
 |:-----------------|:-----------|
