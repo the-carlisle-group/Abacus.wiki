@@ -1,6 +1,6 @@
-The HTML project contains a light framework for working with the HTML Renderer.
-In the following code, H is reference to the HTML API (`#.HTML.MAIN`),
-and `HR` is reference to the HTMLRenderer API (`#.HTML.HTMLRenderer`)
+The HTML project contains a light framework for working with the Dyalog HTMLRenderer object.
+In the following code, H is a reference to the HTML API (`#.HTML.MAIN`),
+and `HR` is a reference to the HTMLRenderer API (`#.HTML.HTMLRenderer`)
 
 A new instance of the HTMLRenderer is created using the `HR.New` function:
 
@@ -35,8 +35,7 @@ The callback assigned to OnClick receives a namespace as a right argument contai
 The callback function may directly make changes to the HTML page by calling the `HTMLRenderer.ExecuteJavaScript` method,
 or any of a variety of utility cover functions including `HR.SetClassById`, `HR.SetInnerHTMLbyId`, `HR.DeleteElementById`, etc.  
 
-The callback function must return a result, which is completely ignored.
- 
+The callback function must return a 0, which is completely ignored. Future enhancements may do something interesting with a non-zero result. 
 
 
 
