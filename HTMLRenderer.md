@@ -2,13 +2,27 @@ The HTML project contains a light framework for working with the Dyalog HTMLRend
 In the following code, H is a reference to the HTML API (`#.HTML.MAIN`),
 and `HR` is a reference to the HTMLRenderer API (`#.HTML.HTMLRenderer`)
 
-A new instance of the HTMLRenderer is created using the `HR.New` function:
+Consider a document in APLDOM form (an object): 
+~~~
+d
+~~~
+
+A new instance of the HTMLRenderer is created using the `HR.New` function, which takes the document as an argument:
 
 ~~~
-hr←p HR.New ''  
+hr←p HR.New d  
 ~~~
 
-The left argument is the parent.  No callback should be assigned to the HTMLRenderer's HTTPRequest method.
+The left argument to `New` is an optional parent form (of `⎕WC` fame).  The `New` function creates a new instance of
+the HTMLRenderer object, sets the HTML into the browser, and links the document `d` to the HTMLRenderer instance. Thus,
+if we want to, say, delete an element 
+
+~~~
+      e←d H.GetElementById 'myid'   
+      _←e HR.SetInnerHTML '<h1>Header 1</h1>'
+~~~
+
+No callback should be assigned to the HTMLRenderer's HTTPRequest method.
 Instead, assign APL functions to the OnClick property (or other events) of HTML elements: 
 
 ~~~
