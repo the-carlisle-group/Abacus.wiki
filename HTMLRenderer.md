@@ -27,11 +27,18 @@ and receives as its right argument a namespace containing the following properti
 
 |Property|Description|
 |:-----------------|:-----------|
-|HTMLRenderer  | The object instance|
+|HTMLRenderer  | The HTMRenderer object instance|
+|Element       | The Element object (from the APLDOM) that fired the event|
 |Event         | The name of the event (e.g.: click)|         
-|Tag           | The element type 'div', 'p' etc.| 
-|Id            | The id of the element|
-|Name          | The name of the |
+
+Additional properties that may be present depending on the type of event include:
+
+Property|Description|
+|:-----------------|:-----------|
+|Key           | The value of the pressed key|
+|CtrlKey       | Is the Ctrl key pressed     |
+|AltKey        | Is the Alt key pressed      |   
+|ShiftKey      | Is the shift key pressed    |
                
 The callback function may directly make changes to the HTML page by calling the `HTMLRenderer.ExecuteJavaScript` method,
 or any of a variety of utility cover functions including `HR.SetClassById`, `HR.SetInnerHTMLbyId`, `HR.DeleteElementById`, etc.  
