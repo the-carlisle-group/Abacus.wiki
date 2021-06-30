@@ -9,7 +9,7 @@ d
 A new instance of the HTMLRenderer is created using the `H.NewHTMLRenderer` function, which takes the document as an argument:
 
 ~~~
-hr←p HR.New d  
+hr←p R.NewHTMLRenderer d  
 ~~~
 
 The left argument to `NewHTMLRenderer` is an optional parent form (of `⎕WC` fame).  The function creates a new instance of
