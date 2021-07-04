@@ -28,21 +28,29 @@ Instead, assign APL functions to the OnClick property (or other events) of HTML 
       ...
       b←h H.New 'button'
       b.id←'b1'
-      b.OnClick←'MyAPLFoo'
+      b.Onclick←'MyAPLFoo'
 ~~~
 
-When this button is clicked, `MyAPLFoo` will be called in APL. Note that this `OnClick` property is part of the framework,
-and should not be confused with the `onclick` attribute which would be handled directly by JavaScript. Note that either `OnClick`
-or `onclick` should be used, but not both.
+When this button is clicked, `MyAPLFoo` will be called in APL. Note the capitalization of the first letter: the `Onclick` property is part of the framework, and should not be confused with the `onclick` attribute which would be handled directly by JavaScript. Note that either `Onclick`
+or `onclick` should be used, but not both. 
 
 The APL callback function is expected to be in the same space from which `HR.New` was called,
 and receives as its right argument a namespace containing the following properties:
 
 |Property|Description|
 |:-----------------|:-----------|
-|HTMLRenderer  | The HTMRenderer object instance|
-|Element       | The Element object (from the APLDOM) that fired the event|
+|HTMLRenderer  | The HTMRenderer object instance    |
+|Target        | The element that fired the event   |
+|CurrentTarget | The element that handled the event |
 |Event         | The name of the event (e.g.: click)|         
+
+The target element is the element that fires the event. The CurrentTarget is either the Target element
+or an ancestor element that handles the event. A single click on an element will fire a callback on that element,
+as well as any ancestor elements that have callbacks for that event. 
+This is known as [bubbling](https://javascript.info/bubbling-and-capturing), and why two elements are of interest
+whenever a callback is executed. 
+ 
+
 
 Additional properties that may be present depending on the type of event include:
 
