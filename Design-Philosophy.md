@@ -15,9 +15,9 @@ There is no need for HTML forms excerpt perhaps as a semantic element. We don't 
 ## No Javascript.
 We don't know JavaScript and we don't want to learn it. All significant operations are done in APL. For example, transposing the rows and columns of a table - done in APL, not JavaScript. Trivial JavaScript snippets like setting a property of an element are sometimes necessary, but even this becomes less necessary as we get experience and build in commonly occurring patterns.
 
-## You Must Know HTML and CSS
+## We Must Know HTML and CSS
 There is no escaping a good understanding of HTML, CSS and the DOM. If, in the past,  you wanted to want write GUI in APL using the Win32 API, you needed to know `⎕WC`. If now you want to write GUI in APL using the browser, you must know HTML. HTML with CSS _**is**_ ⎕WC. There is no useful way to hide the HTML. For example, you must know about flexbox layout in CSS, just as you must understand the Attach property in `⎕WC`. Arguably HTML and CSS are much higher level concepts than `⎕WC`. It does not make sense to re-create ⎕WC with HTML. 
 
-## You Must Know about Events in the DOM.
+## We Must Know about Events in the DOM.
 We need to know about event bubbling, etc.
    
