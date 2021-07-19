@@ -3,6 +3,9 @@ Random thoughts as they come up on designing a cross-platform desktop UI using H
 ## No HTTP
 There is a temptation to design a desktop UI so that we can put it out on the web too. That is, the browser and the HTML/Javascript should not know if we are tightly connected to APL on the client machine, or if we are working over the internet.  This seems like a good idea, we should write our code to be as general as possible. I think this is a mistake. First of all, it is very hard to do, and it puts severe restriction on what one can do. It defeats a lot of the purpose of having the HTMLRenderer in the first place. Once we have rejected this, all sorts of design options open up. PUT vs GET vs POST, none of that matters. Caching - doesn't matter. The semantics of HTTP - doesn't matter. The HTMLRenderer is simply a GUI object that fires events while APL listens and does things. For all intents and purposes, HTMLRenderer is built in to the interpreter. We are not doing HTTP. 
 
+## No Frameworks
+No frameworks or tools other than this one. Pure HTML + CSS + APL. There is no need for heavy duty third party frameworks. HTML and CSS are very advanced as is, and APL is the most powerful programming language in the universe. What more do we need? No need for compatibility across browsers, we are all in, for better or worse, with CEF. Regardless, even if we switch browser engines, the result will be consistent, if not identical, as the whole point of HTMLRenderer is distributing the browser with APL.     
+
 ## No Hidden Content
 There is no need to create complex pages a priori that hide and expose content based on user interaction (simple things like summary/details excepted). It can all be done live. When a user clicks a button, APL can respond and change as much of the page/screen as necessary by manipulating the DOM.
 
