@@ -10,7 +10,7 @@ No frameworks or tools other than this one. Pure HTML + CSS + APL. There is no n
 There is no need to create complex pages a priori that hide and expose content based on user interaction (simple things like summary/details excepted). It can all be done live. When a user clicks a button, APL can respond and change as much of the page/screen as necessary by manipulating the DOM.
 
 ## No HTML Dialog Elements
-Related to "No Hidden Conent", there is no need for HTML Dialog elements that are hidden and exposed as needed. A dialog box is implemented as a new HTMLRenderer window, with a complete HTML document, generated at runtime and disposed of immediately upon completing. 
+Related to "No Hidden Content", there is no need for HTML Dialog elements that are hidden and exposed as needed. A dialog box is implemented as a new HTMLRenderer window, with a complete HTML document, generated at runtime and disposed of immediately upon completing. 
 
 ## No HTML Form Elements
 There is no need for HTML forms excerpt perhaps as a semantic element. We don't need submit buttons that package up and post the name/value pairs. This can all be done very differently and more directly.  
