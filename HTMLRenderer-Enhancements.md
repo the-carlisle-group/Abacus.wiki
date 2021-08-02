@@ -6,4 +6,4 @@ This is a list of the enhancements that Dyalog needs to make to the HTMLRenderer
 
 1.  **Multiple Modal Instances** Currently there is no way to have a modal instance. This is required to have a proper stack of dialog boxes. When we run a wait on a second instance of the HTMLRenderer, the first instance is still accessible.
 
-1. **Something Analogous to ⎕NQ for Testing** To properly test an app, we need to be able to fire a click event on element in the browser, have it call back to APL (if that is what the event does), run the APL callback attached to the event, and then run code to see if what should happen actually happened. This is currently impossible.  
+1. **Something Analogous to ⎕NQ for Testing** To properly test an app, we need to be able, under program control, to fire a click event on element in the browser, have it call back to APL (if that is what the event does) and immediately run the APL callback attached to the event, and then continue to run code to see if what should happen actually happened. This is currently impossible.  
