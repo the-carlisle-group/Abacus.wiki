@@ -1,0 +1,9 @@
+This is a list of the enhancements that Dyalog needs to make to the HTMLRenderer object, to make it truly useful:
+
+1. **Easy Updates** We should not have to wait for releases of the interpreter to get new versions of the underlying CEF. A new HTMLRenderer.dll should be enough. 
+
+1. **Synchronous Version of ExecuteJavaScript** Apparently this is not trivial. But there must be some way we can query the state of the DOM and get back the innerHTML of an element, etc.
+
+1.  **Multiple Modal Instances** Currently there is no way to have a modal instance. This is required to have a proper stack of dialog boxes. When we run a wait on a second instance of the HTMLRenderer, the first instance is still accessible.
+
+1. **Something Analogous to ⎕NQ for Testing** To properly test an app, we need to be able to fire a click event on element in the browser, have it call back to APL (if that is what the event does), run the APL callback attached to the event, and then run code to see if what should happen actually happened. This is currently impossible.  
