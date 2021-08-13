@@ -1,0 +1,1 @@
+The MessageBox control is a form control that displays a simple message and one or more buttons. It returns an integer indicating the selected button.
