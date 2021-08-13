@@ -19,7 +19,7 @@ using the DOM2HTML function
 <html></html>     
 ~~~
 
-The 'html' element is special-cased to include the HTML! declaration.
+The 'html' element is special-cased to include the !DOCTYPE declaration.
 
 The `New` function optionally takes a left argument to be 
 the parent of the newly created element:
