@@ -15,8 +15,8 @@ of an element to a vector of char vectors. Each char vector is a comma delimited
 
 |Item|Description|
 |:-----------|:----------|
-|Class|Class name of target element|
-|Tag|Tag of current target element|
+|Class|Class name of current target element|
+|Tag|Tag of target element|
 |Event|Event name|
 |Key|Name of key pressed, if relevant, else empty|
  
