@@ -33,5 +33,6 @@ For example:
  
 ~~~
  
+Note that attaching the PreventDefault property to a specific element is for convenience only. The prevent default values fully specify..... maybe it should not be this way....
 
 
