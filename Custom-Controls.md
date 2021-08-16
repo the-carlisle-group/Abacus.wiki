@@ -17,20 +17,22 @@ of the associated element.  This element should have an assigned class.  The pre
 |:-----------|:----------|
 |Tag|Tag name of target element|
 |Event|Event name|
-|Key|Name of key pressed, if relevant, else empty|
+|[Key]|Name of key pressed, provided only for keydown event|
  
-
-
 For example:
 
 ~~~
       t←NewElement 'table'
       t.class←'tcgrid'
+      t.Onkeydown←'OnKeyDown'
       ... 
       t.PreventDefault←⊂'TD' 'keydown' 'ArrowRight'
       t.PreventDefault,←⊂'TD' 'keydown' 'ArrowLeft'
 ~~~
- 
+
+Note that the tag value corresponds to the target element, while the PreventDefault property is specified on the element that contains the event handler.
+In the above example, the event handler is attached to the table element, but we are preventing the default behavior of the arrow keys only on the td elements.    
+
 Any of the three items may be nested to make multiple declarations at a single time, so the above may be written as:
 
 ~~~
