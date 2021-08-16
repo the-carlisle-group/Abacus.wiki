@@ -10,7 +10,7 @@ The control namespace will generally contain callbacks that respond to JavaScrip
 
 ## Preventing Default Event Behavior
 It is often necessary to prevent the default behavior of an intercepted event. This may be done by setting the PreventDefault property
-of the associated element.  The prevent default property is vector of zero or more elements, where each element contains three items:  
+of the associated element.  This element should have an assigned class.  The prevent default property is vector of zero or more elements, where each element contains three items:  
 
 
 |Item|Description|
@@ -27,11 +27,17 @@ For example:
       t←NewElement 'table'
       t.class←'tcgrid'
       ... 
-      t.PreventDefault←⊂'tcgrid,TD,keydown,ArrowRight'
-      t.PreventDefault,←⊂'tcgrid,TD,keydown,ArrowLeft'
- 
+      t.PreventDefault←⊂'TD' 'keydown' 'ArrowRight'
+      t.PreventDefault,←⊂'TD' 'keydown' 'ArrowLeft'
 ~~~
  
+Any of the three items may be nested to make multiple declarations at a single time, so the above may be written as:
+
+~~~
+     t.PreventDefault←⊂'TD' 'keydown' ('ArrowRight' 'ArrowLeft')
+~~~
+
+
 Note that attaching the PreventDefault property to a specific element is for convenience only. The prevent default values fully specify..... maybe it should not be this way....
 
 
