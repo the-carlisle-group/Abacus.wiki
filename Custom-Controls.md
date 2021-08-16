@@ -10,17 +10,16 @@ The control namespace will generally contain callbacks that respond to JavaScrip
 
 ## Preventing Default Event Behavior
 It is often necessary to prevent the default behavior of an intercepted event. This may be done by setting the PreventDefault property
-of an element to a vector of char vectors. Each char vector is a comma delimited list containing four items:
+of the associated element.  The prevent default property is vector of zero or more elements, where each element contains three items:  
 
 
 |Item|Description|
 |:-----------|:----------|
-|Class|Class name of current target element|
-|Tag|Tag of target element|
+|Tag|Tag name of target element|
 |Event|Event name|
 |Key|Name of key pressed, if relevant, else empty|
  
-Note carefully that the class and tag components may refer to two different elements.
+
 
 For example:
 
