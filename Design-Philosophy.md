@@ -16,7 +16,7 @@ Related to "No Hidden Content", there is no need for HTML Dialog elements that a
 There is no need for HTML forms excerpt perhaps as a semantic element. We don't need submit buttons that package up and post the name/value pairs. This can all be done very differently and more directly.  
 
 ## No Javascript
-We don't know JavaScript and we don't want to learn it. All significant operations are done in APL. For example, transposing the rows and columns of a table - done in APL, not JavaScript. Trivial JavaScript snippets like setting a property of an element are sometimes necessary, but even this becomes less necessary as we get experience and build in commonly occurring patterns.
+Abacus puts a very small amount of JavaScript into the HTML. This JavaScript responds to specific events and calls into APL. There is no result or action taken back in the HTMLRenderer to this call. APL then handles the call, doing whatever it needs to do in APL, and (often) updating the APLDOM which automatically updates the HTMLRenderer (using ExecuteJavaScript) to keep the APL session and the browser in sync. Virtually everything is done in APL.
 
 ## Know HTML and CSS
 There is no escaping a good understanding of HTML, CSS and the DOM. If, in the past,  we wanted to want write GUI in APL using the Win32 API, we needed to know `⎕WC`. If now we want to write GUI in APL using the browser, we must know HTML. HTML with CSS _**is**_ ⎕WC. There is no useful way to hide the HTML. For example, just as we must understand the Attach property in `⎕WC`, we must know about the flexbox layout in CSS.  Arguably HTML and CSS are much higher level concepts than `⎕WC`. It does not make sense to re-create ⎕WC with HTML. 
