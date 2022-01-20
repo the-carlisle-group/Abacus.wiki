@@ -14,9 +14,11 @@ Each test function must return the integer 0, 1, 3, or 4 indicating Passed, Fail
 The value 2 is reserved for broken tests, and supplied automatically by the test framework.
 
 > NB. Currently there is a threading issue with the HTMLRenderer that requires that the test framework function 
-runs in a thread. It will not work in the main thread (0). This prevents us from easily running the test under program control
+runs in a thread. It will not work in the main thread (0). This prevents us from easily running the test suite under program control
 and taking some automated action upon completion of the tests. Hopefully Dyalog will resolve this issue soon. Note further
-that there is no need to explicitly thread the test framework function, it is handled internally.  
+that there is no need to explicitly thread the test framework function, it is handled internally.
+This threading issue also prevents the test function itself from starting up the HTMLRenderer itself,
+which is why it must be passed as the left argument to the RunTest function.  
 
 
 
