@@ -1,4 +1,4 @@
-It is imperative that we can easily test the functionality of an HTMLRenderer instance.
+It is imperative that we can easily test the functionality of an HTMLRenderer application.
 This generally involves firing an event in the HTMLRenderer under program control,
 letting APL handle the response, and then verifying that some state has changed as expected.
 
@@ -23,12 +23,4 @@ that there is no need to explicitly thread the test framework function, it is ha
 
 
 
-A
-
-
-
-HTMLRenderer forms may be tested 
-
-Each test function should take an HTMLRenderer instance as its right argument.
-The test will
 
