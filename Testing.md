@@ -68,8 +68,8 @@ OnDecrement←{
  }
 ~~~
 
-Note that OnDecrement has an error in it, and actually subtracts 2 rather than 1. Note further that
-this is an extremely simple example. We are simply storing the state (the value of the counter) 
+Note that OnDecrement has an error in it, and actually subtracts 2 rather than 1. Note further that we 
+are storing the state (the value of the counter) 
 as text right in the paragraph element using execute and format to get and put the value. We are
 not storing a separate numeric value some place else.
 
@@ -82,7 +82,7 @@ Run←{
  }
 ~~~
 
-This function simply builds the page and instantiates it in a new HTMLRenderer object, which is returned as the
+This function builds the page and instantiates it in a new HTMLRenderer object, which is returned as the
 result.
 
 To run the tests, first execute the Run function and assign the result:
