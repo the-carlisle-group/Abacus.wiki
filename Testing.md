@@ -110,7 +110,31 @@ TestIncrement: Passed
 > You must run these two steps separately, one after the other in the session. You cannot write `##.Main.RunTests Run 0`. This will hang due to the threading behavior noted above.
 
 
+The TestIncrement test function passes:
 
+~~~
+TestIncrement←{
+     d←⍵.Document
+     r←d A.ElementById'result'
+     v←⍎⊃r.Content
+     b←d A.ElementById'increment'
+     e←b A.FireEventAndWait'click'
+     (v+1)≠⍎⊃r.Content:1
+     ih←⊃r A.ExecuteOnElementSync'innerHTML'
+     (⍕v+1)≢ih:1
+     0
+ }
+~~~
+
+Let's look at this function in detail. The argument to the function is the HTMLRenederer object,
+which knows its associated document, `d`. This is the APLDOM object created in the Build function.
+The APLDOM is kept in sync with the HTMLRenderer DOM. We extract the paragraph element `r` that contains
+the result, and then convert the content to a number, `v`. We then extract the increment button from the
+APLDOM and fire a click event on it in the HTMLRenderer. The causes the HTMLRenderer to send a message
+back into APL where the `OnIncrement` function is executed. We then check that the content in the APLDOM
+has indeed been incremented, and also that the HTML on the page has changed appropriately.
+
+The `TestDecrement` function is almost identical, but fails as the code decrements by 2 rather than 1.
 
 
 
