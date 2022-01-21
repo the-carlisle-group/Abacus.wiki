@@ -18,7 +18,96 @@ runs in a thread. It will not work in the main thread (0). This prevents us from
 and taking some automated action upon completion of the tests. Hopefully Dyalog will resolve this issue soon. Note further
 that there is no need to explicitly thread the test framework function, it is handled internally.
 This threading issue also prevents the test function itself from starting up the HTMLRenderer itself,
-which is why it must be passed as the left argument to the RunTest function.  
+which is why it must be passed as the left argument to the RunTest function. 
+
+
+## The SampleTests Namespace
+
+The SampleTests namespace contains a simple application that demonstrates the test framework. The `Build` function
+creates the HTML document, or application page: 
+
+
+~~~
+Build←{
+     New←A.New
+     d←A.NewDocument 0
+     d.Caption←'Testing Framework Example'
+     b←A.GetBody d
+     ib←b New'button' 'Increment'
+     ib.id←'increment'
+     ib.Onclick←A.FQP'OnIncrement'
+     db←b New'button' 'Decrement'
+     db.id←'decrement'
+     db.Onclick←A.FQP'OnDecrement'
+     _←b New'p' 'The current value is:'
+     r←b New'p'(,'0')
+     r.id←'result'
+     d
+ }
+ ~~~
+
+This is a simple page with two buttons for incrementing and decrementing a counter displayed in a paragraph.
+
+The OnIncrement callback function increments the counter by 1:
+
+~~~
+OnIncrement←{
+     h←⍵.HTMLRenderer
+     d←h.Document
+     r←d A.ElementById'result'
+     r A.SetInnerHTML⍕1+⍎⊃r.Content
+ }
+~~~
+
+And the OnDecrement callback function (should) decrement the counter by 1:
+
+~~~
+OnDecrement←{
+     h←⍵.HTMLRenderer
+     d←h.Document
+     r←d A.ElementById'result'
+     r A.SetInnerHTML⍕¯2+⍎⊃r.Content
+ }
+~~~
+
+Note that OnDecrement has an error in it, and actually subtracts 2 rather than 1. Note further that
+this is an extremely simple example. We are simply storing the state (the value of the counter) 
+as text right in the paragraph element using execute and format to get and put the value. We are
+not storing a separate numeric value some place else.
+
+The application can be run in the session using the `Run` function:
+
+~~~
+Run←{
+     ⎕THIS.A←##.Main
+     A.NewForm Build 0
+ }
+~~~
+
+This function simply builds the page and instantiates it in a new HTMLRenderer object, which is returned as the
+result.
+
+To run the tests, first execute the Run function and assign the result:
+
+~~~
+      f←Run 0
+~~~
+  
+Then execute the tests:
+
+~~~
+      ##.Main.RunTests f
+TestDecrement: Failed
+TestIncrement: Passed
+ Passed    1
+ Failed    1
+ Broken    0
+ N/A       0
+ Disabled  0
+ Total     2 
+~~~
+
+> You must run these two steps separately, one after the other in the session. You cannot write `##.Main.RunTests Run 0`. This will hang due to the threading behavior noted above.
 
 
 
