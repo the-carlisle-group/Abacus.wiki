@@ -6,7 +6,9 @@ test functions. This defaults to the space from which RunTests is called.
 Each test generally involves firing one or more events in the HTMLRenderer under with
 the [FireEventAndWait](https://github.com/the-carlisle-group/Abacus/blob/master/APLSource/Main/FireEventAndWait.aplf) function, 
 letting APL handle the response, and then verifying that some state has changed as expected. This state can be
-the HTMLBrowser (the JavaScript DOM), the APLDOM, or some other data in APL, or some combination of all three.  
+the HTMLBrowser (the JavaScript DOM), the APLDOM, or some other data in APL, or some combination of all three.
+The  [ExecuteOnElementSync](https://github.com/the-carlisle-group/Abacus/blob/master/APLSource/Main/ExecuteOnElementSync.aplf)
+function may be used to query the browser state synchronously. 
  
 The test function takes the HTMLRenderer as its right argument, and must return the integer 0, 1, 3, or 4 indicating Passed, Failed, Not Applicable, or Disabled respectively.
 The value 2 is reserved for broken tests, and supplied automatically by the test framework.
