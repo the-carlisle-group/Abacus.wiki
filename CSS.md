@@ -75,15 +75,14 @@ Child rules may also be directly assigned:
 }            
 ~~~
 
-
-I shamelessly ignore my oft-stated opposition to embedded assignment and reusing variable names when constructing style sheets, typically doing something like:
+A parent rule with an empty selector, may be used as a collection of rules, convenient for constructing a set of rules: 
 
 ~~~
    CreateStyleSheet←{
-     s←⍬
-     s,←r←NewRule 'p' 
+     s←NewRule ''
+     r←s NewRule 'p' 
      r.padding←'1em 2em' 
-     s,←r←NewRule 'code'
+     r←s NewRule 'code'
      r.font_family←'APL385 Unicode'
      r.background_color←⍵.CodeBackgroundColor
      s
