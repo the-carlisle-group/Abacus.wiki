@@ -78,7 +78,7 @@ Child rules may also be directly assigned:
 A parent rule with an empty selector, may be used as a collection of rules, convenient for constructing a set of rules: 
 
 ~~~
-   CreateStyleSheet←{
+CreateStyleSheet←{
      s←NewRule ''
      r←s NewRule 'p' 
      r.padding←'1em 2em' 
