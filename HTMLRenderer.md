@@ -1,15 +1,15 @@
 The HTML project contains a light framework for working with the Dyalog HTMLRenderer object.
-In the following code, H is a reference to the HTML API (`#.HTML.MAIN`).
+In the following code, A is a reference to the Abacus API (`#.Abacus.Main`).
 
 Consider a document in APLDOM form (an object): 
 ~~~
 d
 ~~~
 
-A new instance of the HTMLRenderer is created using the `H.NewHTMLRenderer` function, which takes the document as an argument:
+A new instance of the HTMLRenderer is created using the `A.NewHTMLRenderer` function, which takes the document as an argument:
 
 ~~~
-hr←p H.NewHTMLRenderer d  
+hr←p A.NewHTMLRenderer d  
 ~~~
 
 The left argument to `NewHTMLRenderer` is an optional parent form (of `⎕WC` fame).  The function creates a new instance of
@@ -17,8 +17,8 @@ the HTMLRenderer object, sets the HTML into the browser, and links the document 
 if we want to, say, delete an element 
 
 ~~~
-      e←d H.GetElementById 'myid'   
-      _←e H.SetInnerHTML '<h1>Header 1</h1>'
+      e←d A.GetElementById 'myid'   
+      _←e A.SetInnerHTML '<h1>Header 1</h1>'
 ~~~
 
 No callback should be assigned to the HTMLRenderer's HTTPRequest method.
@@ -26,7 +26,7 @@ Instead, assign APL functions to the OnClick property (or other events) of HTML 
 
 ~~~
       ...
-      b←h H.New 'button'
+      b←h A.New 'button'
       b.id←'b1'
       b.Onclick←'MyAPLFoo'
 ~~~
