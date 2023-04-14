@@ -1,14 +1,14 @@
-The following code assumes the HTML API is instantiated as H, that is:
+The following code assumes the Abacus API is instantiated as `A`, that is:
 
 ~~~
-      H←#.HTML.Main 
+      H←#.Abacus.Main 
 ~~~
 
 The `NewRule` function creates a new CSS rule for a selector:
 
-~~~apl
-     r1←H.NewRule 'h1'
-     r2←H.NewRule 'h2,h3'
+~~~
+     r1←A.NewRule 'h1'
+     r2←A.NewRule 'h2,h3'
 ~~~
 
 Declarations are made by simply assigning values to properties:
