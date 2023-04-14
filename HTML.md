@@ -1,20 +1,20 @@
-The following code assumes the HTML API is instantiated as H, that is:
+The following code assumes the Abacus API is instantiated as A, that is:
 
 ~~~
-      H←#.HTML.Main 
+      A←#.Abacus.Main 
 ~~~
 
 The `New` function creates a new HTML element:
 
 ~~~
-      d←H.New 'html'
+      d←A.New 'html'
 ~~~
 
 An element and all of its children are composed into HTML
 using the DOM2HTML function
 
 ~~~
-      H.DOM2HTML d  
+      A.DOM2HTML d  
 <!DOCTYPE html>              
 <html></html>     
 ~~~
@@ -25,10 +25,10 @@ The `New` function optionally takes a left argument to be
 the parent of the newly created element:
 
 ~~~
-      hd←d H.New 'head'
-      mt←hd H.New'meta'
-      b←d H.New'body'
-      DOM2HTML d
+      hd←d A.New 'head'
+      mt←hd A.New'meta'
+      b←d A.New'body'
+      A.DOM2HTML d
 <!DOCTYPE html>                                                                    
 <html>                                                                             
   <head>                                                                           
@@ -42,7 +42,7 @@ Attributes may be directly assigned into an element:
 
 ~~~
       mt.charset←'utf-8'
-      H.DOM2HTML d
+      A.DOM2HTML d
 <!DOCTYPE html>
 <html>
   <head>
@@ -56,8 +56,8 @@ The New function takes an optional second item in its right argument,
 to add content to an element at creation time: 
 
 ~~~
-      h1←b H.New 'h1' 'Introduction'
-      H.DOM2HTML d
+      h1←b A.New 'h1' 'Introduction'
+      A.DOM2HTML d
 <!DOCTYPE html>
 <html>
   <head>
@@ -73,8 +73,8 @@ Additional content may be added to an existing element using
 the Add function:
 
 ~~~
-      _←h1 H.Add ' to Writing HTML'
-      H.DOM2HTML d                                                                 
+      _←h1 A.Add ' to Writing HTML'
+      A.DOM2HTML d                                                                 
 <!DOCTYPE html>
 <html>
   <head>
@@ -89,10 +89,10 @@ the Add function:
 Paragraphs with bold and italics may be constructed:
 
 ~~~
-      p←b H.New 'p' 'This is some text.'
-      _←p H.New 'em' 'This is emphasized.'
-      _←p H.Add 'This is not.'
-      H.DOM2HTML d 
+      p←b A.New 'p' 'This is some text.'
+      _←p A.New 'em' 'This is emphasized.'
+      _←p A.Add 'This is not.'
+      A.DOM2HTML d 
 <!DOCTYPE html>
 <html>
   <head>
@@ -114,9 +114,9 @@ independently of the document and then directly added
 to an element:
 
 ~~~                      
-      ps←H.New¨{'p' ⍵}¨'This is a paragraph.' 'This is another paragraph.'
+      ps←A.New¨{'p' ⍵}¨'This is a paragraph.' 'This is another paragraph.'
       b.Content,←ps
-      H.DOM2HTML d
+      A.DOM2HTML d
 <!DOCTYPE html>
 <html>
   <head>
@@ -143,14 +143,14 @@ This is undesirable for text in pre elements (and perhaps certain other elements
 Preformatted HTML text may be inserted by enclosing. For example:
 
 ~~~
-      DOM2HTML New 'p' (⊂⊂'This is a <em>bold</em> word')
+      A.DOM2HTML New 'p' (⊂⊂'This is a <em>bold</em> word')
 <p>This is a <em>bold</em> word</p>
 ~~~
 
 Note the use `enclose (⊂)` twice. If the string is not enclosed the result will have ampersand encoded values:
 
 ~~~  
-      DOM2HTML New 'p' ('This is a <em>bold</em> word')
+      A.DOM2HTML New 'p' ('This is a <em>bold</em> word')
 <p>This is a &lt;em&gt;bold&lt;/em&gt; word</p>
 ~~~  
 
@@ -160,7 +160,7 @@ Once an HTML document (or any element, usually with children) is created, the
 elements can be extracted from the DOM tree into a simple vector:  
 
 ~~~
-       e←Elements d
+       e←A.Elements d
 ~~~
 
 From this list it is simple to select and modify elements based on any of their
@@ -168,7 +168,7 @@ attributes or types, names, ids, or content. For example, to change all h2 and h
 elements to h4:
 
 ~~~
-       e←Elements d 
+       e←A.Elements d 
        h←e/⍨e.Type∊'h2' 'h3'
        h.Type←'h4' 
 ~~~
@@ -177,13 +177,13 @@ However, a couple of additional functions are provided. The `ElementsWhere` func
 selects elements where an attribute equals a particular value:  
 
 ~~~
-       a←d ElementsWhere 'Type' 'p'
-       c←d ElementsWhere 'class' 'myclass'
+       a←d A.ElementsWhere 'Type' 'p'
+       c←d A.ElementsWhere 'class' 'myclass'
 ~~~
 
 The `ElementById` function selects a single element by its id:   
 
 ~~~
-       zip←d ElementById 'zipcode'
+       zip←d A.ElementById 'zipcode'
        Zip.Content←'33040'
 ~~~
