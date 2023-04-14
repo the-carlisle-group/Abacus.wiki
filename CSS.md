@@ -1,12 +1,12 @@
 The following code assumes the Abacus API is instantiated as `A`, that is:
 
-~~~
+~~~apl
       H←#.Abacus.Main 
 ~~~
 
 The `NewRule` function creates a new CSS rule for a selector:
 
-~~~
+~~~apl
      r1←A.NewRule 'h1'
      r2←A.NewRule 'h2,h3'
 ~~~
@@ -23,8 +23,8 @@ Properties with dashes, illegal in APL names, should be specified with underscor
 
 Rules are composed using the `ComposeRules` function:
 
-~~~
-      H.ComposeRules r1 r2
+~~~apl
+      A.ComposeRules r1 r2
 h1 {                                                                            
     border: 0;                                                                  
     padding-top: 2rem;                                                          
@@ -39,11 +39,11 @@ The result of `ComposeRules` is ready to be written to file or embedded in an HT
 
 Rules may be nested by providing the parent rule as a left argument to `NewRule`:
 
-~~~
-      pr←H.NewRule '@media print'
-      r←pr H.NewRule 'p' 
+~~~apl
+      pr←A.NewRule '@media print'
+      r←pr A.NewRule 'p' 
       r.font+size←'10px'
-      H.ComposeRules pr 
+      A.ComposeRules pr 
 @media print {                                            
 
     p {                                                   
@@ -54,10 +54,10 @@ Rules may be nested by providing the parent rule as a left argument to `NewRule`
 
 Child rules may also be directly assigned:
 
-~~~
-      pr←H.NewRule '@media screen'
+~~~apl
+      pr←A.NewRule '@media screen'
       pr.Rules←r1 r2 r3
-      H.ComposeRules pr 
+      A.ComposeRules pr 
 @media screen {           
                           
     h1 {                  
@@ -77,12 +77,12 @@ Child rules may also be directly assigned:
 
 A parent rule with an empty selector, may be used as a collection of rules, convenient for constructing a set of rules: 
 
-~~~
+~~~apl
 CreateStyleSheet←{
-     s←NewRule ''
-     r←s NewRule 'p' 
+     s←A.NewRule ''
+     r←s A.NewRule 'p' 
      r.padding←'1em 2em' 
-     r←s NewRule 'code'
+     r←s A.NewRule 'code'
      r.font_family←'APL385 Unicode'
      r.background_color←⍵.CodeBackgroundColor
      s
@@ -94,18 +94,17 @@ Often the right argument to a function like this will be a namespace containing,
 A style sheet may be embedded in an HTLM document by specifying a `Style` property in the `html` element of the DOM. The Style property may 
 be specified as a string (usually the result of `ComposeRules`) or an array of rule objects. The DOM2HTML function will compose the array of styles and create a style element under the head element when composing the HTML:
 
-~~~
-     H←#.HTML.Main
-     r1←H.NewRule 'p'
+~~~apl
+     r1←A.NewRule 'p'
      r1.Border←0
-     r2←H.NewRule 'Body'
+     r2←A.NewRule 'Body'
      r2.padding←0
-     d←H.New 'html'
-     h←d H.New 'head'
-     b←d H.New 'body'
-     p←b H.New 'p' 'Hello world!'
+     d←A.New 'html'
+     h←d A.New 'head'
+     b←d A.New 'body'
+     p←b A.New 'p' 'Hello world!'
      d.Style←r1 r2 
-     H.DOM2HTML d
+     A.DOM2HTML d
 <!DOCTYPE html>        
 <html>                 
   <head>               
@@ -122,8 +121,4 @@ be specified as a string (usually the result of `ComposeRules`) or an array of r
     <p>Hello world!</p>
   </body>              
 </html> 
-~~~ 
-
-
-
-       
+~~~
