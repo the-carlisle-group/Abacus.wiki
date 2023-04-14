@@ -6,7 +6,7 @@ function takes a matrix of cell values (text vectors) and optional header and fo
 ~~~
       d←2 3⍴'One' 'Two' 'Three' 'Four' 'Five' 'Six'
       h←'Col1' 'Col2' 'Col3'
-      t←H.NewTable d h
+      t←A.NewTable d h
       DOM2HTML t
 <table>             
   <thead>           
@@ -34,7 +34,7 @@ function takes a matrix of cell values (text vectors) and optional header and fo
 Once the table is created as a DOM object, additional helper functions may be used to extract sets of cell (`td` and `th`) elements: 
 
 ~~~
-      b← BodyCells t
+      b←A.BodyCells t
       ⍴b
 2 3
       b.class←(⍴b)⍴'left' 'right' 'right'
