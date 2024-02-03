@@ -1,17 +1,12 @@
-Custom controls are delivered in a namespace with either a `New` function or a `Run` function.
-Controls with a `New` function create and return an element. Examples include Grid, Ribbon, and TriDocument.
-These are called **element controls**. Note that the element may be a top-level element with an 'html' tag.
-Controls with a `Run` function display an HTMLRenderer form, run the `Wait` method, and return some result. Examples include MessageBox and DialogBox.
-These are called **form controls**.
+UI components are delivered in a namespace with a `New` function and `CSS` function. 
+The `New` function creates and returns an element. The CSS function returns the CSS for the component. Each component
+has an associated similarly-named CSS class.  
 
-Element controls will generally contain CSS.
-
-The control namespace will generally contain callbacks that respond to JavaScript events. There may be additional utility functions provided as well.
+The component namespace will generally contain callbacks that respond to JavaScript events. There may be additional utility functions provided as well. In addition, a component namespace may contain other pubic methods like `Show` or `Run`.
 
 ## Preventing Default Event Behavior
 It is often necessary to prevent the default behavior of an intercepted event. This may be done by setting the PreventDefault property
 of the associated element.  This element should have an assigned class.  The prevent default property is vector of zero or more elements, where each element contains three items:  
-
 
 |Item|Description|
 |:-----------|:----------|
@@ -44,4 +39,3 @@ All possible combinations are prevented:
 ~~~
      t.PreventDefault←⊂('TD' 'TH') 'keydown' ('ArrowRight' 'ArrowLeft')
 ~~~
-
