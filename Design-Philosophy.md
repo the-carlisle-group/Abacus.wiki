@@ -1,5 +1,9 @@
 ## Overall Design
-Abacus uses WebSockets to connect the browser to APL. The browser might be an HTMLRenderer object in the APL workspace, communicating with the same APL instance, or the browser might be on a client machine communicating with APL on a server.   
+Abacus uses WebSockets to connect the browser to APL. The browser might be an HTMLRenderer object in the APL workspace, communicating with the same APL instance, or the browser might be on a client machine communicating with APL on a server.
+
+## Browser DOM and APL DOM
+On the APL side there is an APL DOM. This _**is**_ the DOM. The browser DOM is merely a representation of the APL DOM. Because all communication between
+the browser and APL is asynchronous, the browser does not always know the precise state of things, which only the APL DOM knows. For example, if in the browser the user is repeated pressing Ctrl+Insert and inserting new rows into a table, the browser may think there are, say, 10 rows in the table, even though the APL DOM has 15 rows, because the messages coming back from APL have not updated the browser yet. The browser however  does not need to know the state of things, as it delegates everything to the APL DOM. 
 
 ## No Native Graphical User Interface
 Unlike [Electron](https://www.electronjs.org/), Abacus makes no effort to support native forms, settings, themes,  and look and feel, in Windows, Mac, etc. For or better or worse, everything is in the browser. For example, dialog boxes will look identical across all platforms.
