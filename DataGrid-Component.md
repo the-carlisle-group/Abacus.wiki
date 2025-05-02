@@ -27,7 +27,7 @@ Char columns support autocomplete.
 
 ## Properties
 
-User settable properties inlcude:
+User settable properties include:
 
 `Values`: a matrix or in inverted form, a vector of numeric vectors.
 
@@ -43,6 +43,20 @@ for a Char column, a list of items for a Select or MultiSelect column, or a 0 or
 `InsertRows`: Allow or disallow row insertion. If allowed, then rows may also be moved and deleted.
 
 `InsertColumns`: Allow or Disallow column insertion. If allowed, then columns may also be moved, renamed, or deleted.
+
+There are other read-only properties:
+
+`IndexCell`: The row and column index into Values of the upper left corner of the visible grid. 
+
+`CurrentCell`: The row and column index into Values of the current cell.
+
+`WindowSize`: Number of full rows and columns visible.
+
+## Methods
+
+Currently there are no methods, but we will probably want them. Properties are NOT covered by getters and setters, so we will need
+methods to take action. For example we may want to set the current cell or index cell (these are already settable on startup, but not while
+the DataGrid is up)
 
 ## Events
 
@@ -75,7 +89,7 @@ Events include:
 
 `CellMove`: The current cell location has changed.
 
-`OnScroll: The DataGrid has been scrolled via the scroll bars or mouse wheel.
+`OnScroll`: The DataGrid has been scrolled via the scroll bars or mouse wheel.
 
 `InsertRow`: A new row has been inserted (or added by scrolling down below the last row).
 
