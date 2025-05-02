@@ -31,12 +31,9 @@ Char columns support autocomplete.
 
 `Values`: a matrix or in inverted form, a vector of numeric vectors.
 
-`Names`: a vector of names corresponding to the column in values.
+`Columns`: a vector of namespaces containing `Name`, `Type`, `Readonly`, `Items`, `FormatString`, `ValidationFunction`, `ErrorMessage`
 
-`Types`: a vector of Types corresponding to the columns in values.
-
-`AutoCompleteItems`: A vector corresponding to the columns in values. An item of this vector may be a list of autocomplete items
-for a Char column, a list of items for a Select or MultiSelect column, or a 0 or empty vector where not applicable.   
+`ReadOnly`
 
 `RowNumbers`: Display row numbers or not.
 
