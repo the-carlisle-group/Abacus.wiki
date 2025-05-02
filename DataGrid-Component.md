@@ -27,7 +27,7 @@ Char columns support autocomplete.
 
 ## Properties
 
-### User settable properties include:
+*User settable properties include:*
 
 `Values`: a matrix or in inverted form, a vector of numeric vectors.
 
@@ -44,7 +44,7 @@ for a Char column, a list of items for a Select or MultiSelect column, or a 0 or
 
 `InsertColumns`: Allow or Disallow column insertion. If allowed, then columns may also be moved, renamed, or deleted.
 
-### There are other read-only properties:
+*There are other read-only properties:*
 
 `IndexCell`: The row and column index into Values of the upper left corner of the visible grid. 
 
