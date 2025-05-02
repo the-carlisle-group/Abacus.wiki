@@ -1,1 +1,0 @@
-The Grid control is a fully editable grid.
