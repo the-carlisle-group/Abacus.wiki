@@ -10,16 +10,16 @@ the first column.) The scroll and edit experience is designed to be as close to 
 applications as possible.
 
 At the Carlisle Group we have two primary uses that we are coding for. The first is viewing and manipulating
-relatively large database tables with millions of rows and/or hundreds, even thousands of columns.
-The second is creating, viewing and editing, smaller metadata tables, like table schemas, configuration tables,
-name/value pairs, etc.   
+relatively large database tables with millions of rows and/or hundreds, even thousands, of columns.
+The second is creating, viewing and editing smaller metadata tables, like table schemas, configuration tables,
+and name/value pairs.   
  
 The DataGrid can easily handle arbitrarily large tables, as long as the data values fit in memory.
 Out of the box it supports editing individual cells, cell selection and cut/copy/paste. It supports inserting,
 deleting, and moving rows and columns. It supports renaming columns. It supports find and replace.
 
 Column types may be Char, Date, Int, Float, DecN, Select, MultiSelect and CheckBox. Other types will
-no doubt be adding in the future. Adding new types is easy - we just need a function to format the type
+no doubt be added in the future. Adding new types is easy - we just need a function to format the type
 for display, verify the type, and possibly edit the type if it cannot be edited in-cell with a simple text string.
 Char columns support autocomplete.
  
@@ -67,21 +67,27 @@ or a `1` to prevent the event.
 
 Events include:
 
-`Change`: A change has occurred to the Values or Names property.  
+`Change`: A change has occurred to the Values or Names property.
+  
 `CellChange`: A cell or range of cells has been changed by in-cell editing or cut/copy/paste.
+
 `BeforeCellChange`: A cell or range of cells is about to be changed by in-cell editing or cut/copy/paste.
+
 `CellMove`: The current cell location has changed.
+
 `OnScroll: The DataGrid has been scrolled via the scroll bars or mouse wheel.
+
 `InsertRow`: A new row has been inserted (or added by scrolling down below the last row).
+
 `BeforeInsertRow:` A new row is about to be inserted.
-`DeleteRow`: A row has been deleted
-`InsertColumn` A new column has been inserted. 
+
+`DeleteRow`: A row has been deleted.
+
+`InsertColumn` A new column has been inserted.
+
 `BeforeInsertColumn`: A new column is about to be inserted.
+
 `DeleteColumn`: A column has been deleted.
- 
-
-
-
  
 
 
