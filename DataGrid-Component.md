@@ -89,7 +89,9 @@ Events include:
 
 `CellMove`: The current cell location has changed.
 
-`OnScroll`: The DataGrid has been scrolled via the scroll bars or mouse wheel.
+`Scroll`: The DataGrid has been scrolled in some way. The visible rows and columns have changed. The CellIndex property has changed.
+
+`Resize`: The DataGrid has been resized.  
 
 `InsertRow`: A new row has been inserted (or added by scrolling down below the last row).
 
