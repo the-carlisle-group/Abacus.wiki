@@ -49,44 +49,49 @@ Char columns support autocomplete.
 
 `WindowSize`: Number of full rows and columns visible.
 
+
+## Column Specification Namespace
+
+The `Columns` property is a vector of of column specification namespaces,
+corresponding to the columns in the Values property. 
+    
+The column specification namespace contains various properties, all of which default and may be omitted.
+In fact, the entire Columns property may be left unspecified, and will default, though that is unlikely to
+be useful in practice. Most of the time the programmer will probably want to specify the column name, 
+the column type, and perhaps a format string here or there. Otherwise the defaults should generally suffice. 
+
+The properties of the column specification namespace are:
+
+`Name`: The column name. This defaults to spreadsheet-style column names A, B, C, etc.
+
+`Type`: The column type. This defaults to a type inferred from the Values property. Current supported
+types are Char, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and CheckBox.
+
+`List`: A list of character vectors for Select and MultiSelect types, and for Char columns that support autocomplete.
+  
+`FormatString`: A format string (left arg to `⎕FMT`) to be used by the `OnFormat` function. Applicable only to numeric values and dates. Usual use case is that a format string might be specified for Int and Float columns.
+
+`FirstFormatString`: For the first visible row only.  
+
+`OnFormat': A function that formats the column for display in HTML. The default value uses the `FormatString` with `⎕FMT`, when appropriate, to format the value. The right argument provided to the function is the vector of column values to be formatted. The left argument is the column specification namespace.  This should rarely need to be specified, as 
+setting `FormatString` should handle most cases. However, there may be times when complete control is desired.  
+
+`OnParse`: A function that parses the text entered when editing a cell, and converts it to the appropriate data type.
+This function takes a simple text string as its right argument, and the column specification namespace as its left argument.
+It must return a 3-item vector containing a boolean to signify success (1) or failure (0), the parsed value, and an error message. Like `OnFormat`, this should rarely need to be specified. It may be needed if `OnFormat` is specified in such a way 
+that the default parsing insufficient. If it is specified, there is the opportunity here to modify
+the value, say removing all blanks, uppercasing, or moving a decimal place.    
+
+`OnValidate` A function that provides additional validation to the `OnParse` function. This function takes the parsed result
+as its right argument and the column specification namespace as its left argument, and then produces a result 
+in the form as `OnParse`. This handler is designed more for common usage than `OnFormat` or `OnParse`. It is applied after OnParse is called, and we know that we have a valid type for the column. It allows for both validation and for possible
+modification of the value (like `OnParse`), like uppercasing or scaling. 
+
 ## Methods
 
 Currently there are no methods, but we will probably want them. Properties are NOT covered by getters and setters, so we will need
 methods to take action. For example we may want to set the current cell or index cell (these are already settable on startup, but not while
 the DataGrid is up)
-
-## Column Specification Namespace
-
-The `Columns` property is a vector of of column specification namespaces, corresponding to the columns of the Values
-property. Each column  It is optional, 
-    
-The column specification namespace contains various properties, all of which default and may be omitted.
-In fact, the entire Columns property may be left unspecified, and will default, though that is unlikely to
-be useful in practice. Most of the time, the programmer will probably want to specify the column name, 
-the column type, and perhaps a format string. 
-
-The properties of the column specification namespace are:
-
-`Name`: The column name. This defaults to spreadsheet-style column names A1, A2, etc.
-
-`Type`: The column type. This defaults to a type inferred from the Values property. 
-
-`List`: A list of character vectors for Select and MultiSelect types, and Char columns that support autocomplete.
-  
-`FormatString`: A format string to be used by the `OnFormat` function. It is most likely that the default value
-will be overwritten for `Int` and `Float` columns.
-
-`OnFormat': A function that formats the column for display in HTML. The default value uses the `FormatString`, when appropriate to format the value. The right argument provided to the function is the vector of column values to be formatted.
-The left argument is the column specification namespace.  
-
-`OnParse`: A function that parses the text entered when editing a cell, and converts it to the appropriate data type.
-This function takes a simple text string as its right argument, and the column specification namespace as its left argument.
-It must return a 3-item containing a boolean to signify success (1) or failure (0), the parsed value, and an error message.   
-
-`OnValidate` A function that provides additional validation to the `OnParse` function. This function takes the parsed result
-as its right argument and the column specification namespace as its left argument, and then produces a result 
-in the form as `OnParse`.
-
 
 
 ## Events
