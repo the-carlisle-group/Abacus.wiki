@@ -31,7 +31,7 @@ Char columns support autocomplete.
 
 `Values`: a matrix or in inverted form, a vector of numeric vectors.
 
-`Columns`: a vector of namespaces containing `Name`, `Type`, `Readonly`, `Items`, `FormatString`, `ValidationFunction`, `ErrorMessage`
+`Columns`: a vector of column specification namespaces containing `Name`, `Type`, `Readonly`, `Items`, `FormatString`, `ValidationFunction`, `ErrorMessage`
 
 `ReadOnly`
 
@@ -54,6 +54,40 @@ Char columns support autocomplete.
 Currently there are no methods, but we will probably want them. Properties are NOT covered by getters and setters, so we will need
 methods to take action. For example we may want to set the current cell or index cell (these are already settable on startup, but not while
 the DataGrid is up)
+
+## Column Specification Namespace
+
+The `Columns` property is a vector of of column specification namespaces, corresponding to the columns of the Values
+property. Each column  It is optional, 
+    
+The column specification namespace contains various properties, all of which default and may be omitted.
+In fact, the entire Columns property may be left unspecified, and will default, though that is unlikely to
+be useful in practice. Most of the time, the programmer will probably want to specify the column name, 
+the column type, and perhaps a format string. 
+
+The properties of the column specification namespace are:
+
+`Name`: The column name. This defaults to spreadsheet-style column names A1, A2, etc.
+
+`Type`: The column type. This defaults to a type inferred from the Values property. 
+
+`List`: A list of character vectors for Select and MultiSelect types, and Char columns that support autocomplete.
+  
+`FormatString`: A format string to be used by the `OnFormat` function. It is most likely that the default value
+will be overwritten for `Int` and `Float` columns.
+
+`OnFormat': A function that formats the column for display in HTML. The default value uses the `FormatString`, when appropriate to format the value. The right argument provided to the function is the vector of column values to be formatted.
+The left argument is the column specification namespace.  
+
+`OnParse`: A function that parses the text entered when editing a cell, and converts it to the appropriate data type.
+This function takes a simple text string as its right argument, and the column specification namespace as its left argument.
+It must return a 3-item containing a boolean to signify success (1) or failure (0), the parsed value, and an error message.   
+
+`OnValidate` A function that provides additional validation to the `OnParse` function. This function takes the parsed result
+as its right argument and the column specification namespace as its left argument, and then produces a result 
+in the form as `OnParse`.
+
+
 
 ## Events
 
