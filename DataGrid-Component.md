@@ -69,7 +69,12 @@ The properties of the column specification namespace are:
 `Type`: The column type. This defaults to a type inferred from the Values property. Current supported
 types are Char, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and CheckBox.
 
-`DefaultValue`: 0 for numeric, '' for Char. 
+`Null`: A null value. For numerics, if a null value is in the domain of the column type, then the FormatString handles how it is displayed.
+For example, the Date type uses 0 for null, and formats 0s as blank. 
+If the null value is `⎕NULL` or `⍬` or some other value then it will automatically be displayed as blank or empty.
+Null values are also used to replace deleted cell contents. For large data sets, try to keep the null value in the domain of the column.
+
+`Default`: A default value for use when inserting a new row. This may or may not be the same as the null value. 
 
 `List`: A list of character vectors for Select and MultiSelect types, and for Char columns that support autocomplete.
   
@@ -77,7 +82,7 @@ types are Char, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and CheckBox.
 
 `FirstFormatString`: For the first visible row only.  
 
-`OnFormat': A function that formats the column for display in HTML. The default value uses the `FormatString` with `⎕FMT`, when appropriate, to format the value. The right argument provided to the function is the vector of column values to be formatted. The left argument is the column specification namespace.  This should rarely need to be specified, as 
+`OnFormat`: A function that formats the column for display in HTML. The default value uses the `FormatString` with `⎕FMT`, when appropriate, to format the value. The right argument provided to the function is the vector of column values to be formatted. The left argument is the column specification namespace.  This should rarely need to be specified, as 
 setting `FormatString` should handle most cases. However, there may be times when complete control is desired.  
 
 `OnParse`: A function that parses the text entered when editing a cell, and converts it to the appropriate data type.
