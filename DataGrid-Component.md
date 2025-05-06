@@ -2,13 +2,16 @@ The DataGrid component implements a high-performance, virtual HTML table.
 
 ## Design Goals
 
-The DataGrid is primarily designed for the viewing, editing and manipulation of tables.
+The Abacus DataGrid is primarily designed for the viewing, editing and manipulation of tables.
 It is explicitly NOT designed to be a vehicle for presentation, reporting, or spreadsheets. 
 This means columns are expected to be the same type and rows are all the same height. Columns
 are named, rows are not. (The programmer can of course simulate row names by properly defining
 the first column.) The font is uniform across all cells. Cells are never spanned.
 The scroll and edit experience is designed to be as close to common spreadsheet
 applications as possible.
+
+The Abacus DataGrid is not a general purpose grid like the `⎕WC` grid, but rather a special purpose
+grid that one might (indeed we have) build on top of `⎕WC` grid.
 
 At the Carlisle Group we have two primary uses that we are coding for. The first is viewing and manipulating
 relatively large database tables with millions of rows and/or hundreds, even thousands, of columns.
@@ -35,13 +38,13 @@ Char columns support autocomplete.
 
 `Columns`: a vector of column specification namespaces containing `Name`, `Type`, `Readonly`, `Items`, `FormatString`, `ValidationFunction`, `ErrorMessage`
 
-`ReadOnly`
+`ReadOnly`: Boolean. Marks the entire DataGrid as read-only. If 0, May also be specified at the column level. 
 
-`RowNumbers`: Display row numbers or not.
+`RowNumbers`: Boolean. Display row numbers or not.
 
-`InsertRows`: Allow or disallow row insertion. If allowed, then rows may also be moved and deleted.
+`InsertRows`: Boolean. Allow or disallow row insertion. If allowed, then rows may also be moved and deleted.
 
-`InsertColumns`: Allow or Disallow column insertion. If allowed, then columns may also be moved, renamed, or deleted.
+`InsertColumns`: Boolean. Allow or Disallow column insertion. If allowed, then columns may also be moved, renamed, or deleted.
 
 **There are other read-only properties:**
 
@@ -64,7 +67,7 @@ the column type, and perhaps a format string here or there. Otherwise the defaul
 
 The properties of the column specification namespace are:
 
-`Name`: The column name. This defaults to spreadsheet-style column names A, B, C, etc.
+**`Name`**: The column name. This defaults to spreadsheet-style column names A, B, C, etc.
 
 `Type`: The column type. This defaults to a type inferred from the Values property. Current supported
 types are Char, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and CheckBox.
