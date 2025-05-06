@@ -69,6 +69,8 @@ The properties of the column specification namespace are:
 `Type`: The column type. This defaults to a type inferred from the Values property. Current supported
 types are Char, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and CheckBox.
 
+`DefaultValue`: 0 for numeric, '' for Char. 
+
 `List`: A list of character vectors for Select and MultiSelect types, and for Char columns that support autocomplete.
   
 `FormatString`: A format string (left arg to `⎕FMT`) to be used by the `OnFormat` function. Applicable only to numeric values and dates. Usual use case is that a format string might be specified for Int and Float columns.
@@ -88,6 +90,23 @@ the value, say removing all blanks, uppercasing, or moving a decimal place.
 as its right argument and the column specification namespace as its left argument, and then produces a result 
 in the form as `OnParse`. This handler is designed more for common usage than `OnFormat` or `OnParse`. It is applied after OnParse is called, and we know that we have a valid type for the column. It allows for both validation and for possible
 modification of the value (like `OnParse`), like uppercasing or scaling. 
+
+## Column Types
+
+Column types are fully defined by the `OnFormat`, `OnParse`, and `OnValidate` handler functions, and the `DefaultValue` property. This means that you can define new types by simply defining these functions. For example, we can make up a type named `RGB` which will be stored as a 3 item numeric vector of integers from 0 to 255 by defining:
+
+~~~
+OnFormatRGB←{
+     {1↓,' ','ZI3'⎕FMT ⍵}¨⍵
+ }
+
+OnParseRGB←{
+     b v←⎕VFI ⍵
+     0=≢b:1 v''
+     (v≡⌊v)∧(b≡3⍴1)∧∧/(v≥0)∧v≤255:1 v''
+     0 0 'Value must be 3 integers from 0 to 255.'
+ }
+~~~
 
 ## Methods
 
