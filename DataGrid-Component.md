@@ -36,9 +36,9 @@ Char columns support autocomplete.
 
 `Values`: a matrix or in inverted form, a vector of numeric vectors.
 
-`Columns`: a vector of column specification namespaces containing `Name`, `Type`, `Readonly`, `Items`, `FormatString`, `ValidationFunction`, `ErrorMessage`
+`Columns`: a vector of column specification namespaces, containing `Name`, `Type`, etc. (See below)
 
-`ReadOnly`: Boolean. Marks the entire DataGrid as read-only. If 0, May also be specified at the column level. 
+`ReadOnly`: Boolean. Marks the entire DataGrid as read-only. May also be specified at the column level. 
 
 `RowNumbers`: Boolean. Display row numbers or not.
 
@@ -67,7 +67,7 @@ the column type, and perhaps a format string here or there. Otherwise the defaul
 
 The properties of the column specification namespace are:
 
-**`Name`**: The column name. This defaults to spreadsheet-style column names A, B, C, etc.
+**`Name`**: The column name. This defaults to spreadsheet-style column names A, B, C, etc. 
 
 `Type`: The column type. This defaults to a type inferred from the Values property. Current supported
 types are Char, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and CheckBox.
@@ -101,7 +101,7 @@ modification of the value (like `OnParse`), like uppercasing or scaling.
 
 ## Column Types
 
-Column types are fully defined by the `OnFormat`, `OnParse`, and `OnValidate` handler functions, and the `DefaultValue` property. This means that you can define new types by simply defining these functions. For example, we can make up a type named `RGB` which will be stored as a 3 item numeric vector of integers from 0 to 255 by defining:
+Column types are fully defined by the `OnFormat`, `OnParse`, and `OnValidate` handler functions. This means that you can define new types by simply defining these functions. For example, we can make up a type named `RGB` which will be stored as a 3 item numeric vector of integers from 0 to 255 by defining:
 
 ~~~
 OnFormatRGB←{
