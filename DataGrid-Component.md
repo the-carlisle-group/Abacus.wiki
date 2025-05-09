@@ -32,14 +32,13 @@ Char columns support autocomplete.
 ## Running the Tests ##
 
 You will need projects Rumba and Provanto to run the grid and the tests. Rumba is not an official dependency of Abacus at this point in time.
-You can then do:
+To run the tests you then do:
 
 ~~~
       )CS #.Abacus
       Main.RunTests Tests.DataGridSuite1 Main.DataGrid
-~~~  
-
-To run the tests. We are still working on some race or timing issues, so sometimes a test will fail for no apparent reason.
+~~~ 
+We are still working on some race or timing issues, so sometimes a test will fail for no apparent reason.
 You can start the test application but not run the tests by giving a neg 1 left arg:
 
 ~~~
@@ -47,6 +46,7 @@ You can start the test application but not run the tests by giving a neg 1 left 
 ~~~
 
 You can then run tests one at time:
+
 ~~~
       Tests.DataGridQuite.TestCutAndPaste 0
 0
