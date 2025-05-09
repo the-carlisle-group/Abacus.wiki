@@ -29,6 +29,30 @@ In fact, the programmer may effectively add a type by simply defining the approp
 
 Char columns support autocomplete.
  
+## Running the Tests ##
+
+You will need projects Rumba and Provanto to run the grid and the tests. Rumba is not an official dependency of Abacus at this point in time.
+You can then do:
+
+~~~
+      )CS #.Abacus
+      Main.RunTests Tests.DataGridSuite1 Main.DataGrid
+~~~  
+
+To run the tests. We are still working on some race or timing issues, so sometimes a test will fail for no apparent reason.
+You can start the test application but not run the tests by giving a neg 1 left arg:
+
+~~~
+      ¯1 Main.RunTests Tests.DataGridSuite1 Main.DataGrid
+~~~
+
+You can then run tests one at time:
+~~~
+      Tests.DataGridQuite.TestCutAndPaste 0
+0
+~~~
+
+Often a failing test will run fine like this.
 
 ## Properties
 
