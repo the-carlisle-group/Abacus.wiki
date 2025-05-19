@@ -71,9 +71,7 @@ Often a failing test will run fine like this.
 `InsertColumns`: Boolean. Allow or Disallow column insertion. If allowed, then columns may also be moved, renamed, or deleted, unless otherwise
 specified at the column level.
 
-**There are other read-only properties:**
-
-`IndexCell`: The row and column index into Values of the upper left corner of the visible grid. 
+`IndexCell`: The row and column index into Values of the upper left corner of the visible grid. (Maybe we should call this `TopLeftCell`)
 
 `ActiveCell`: The row and column index into Values of the current cell.
 
@@ -96,6 +94,12 @@ The properties of the column specification namespace are:
 
 `Type`: The column type. This defaults to a type inferred from the Values property. Current supported
 types are Char, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and CheckBox.
+
+`ReadOnly`: the cell values the column may not be edited or changed.
+
+`CanDelete`: The column may be deleted.
+
+`CanRename`: The column may be renamed.
 
 `Null`: A null value. For numerics, if a null value is in the domain of the column type, then the FormatString handles how it is displayed.
 For example, the Date type uses 0 for null, and formats 0s as blank. 
@@ -145,7 +149,7 @@ OnParseRGB←{
 
 There is only one method: `Refresh`.
 
-Properties are NOT covered by getters and setters, so the Refresh method must be run after one or more properties has been changed.
+Properties are NOT covered by getters and setters, so the `Refresh` method must be run after one or more properties has been changed.
 
 ## Events
 
