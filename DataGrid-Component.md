@@ -62,7 +62,7 @@ Often a failing test will run fine like this.
 
 `Columns`: a vector of column specification namespaces, containing `Name`, `Type`, etc. (See below)
 
-`ReadOnly`: Boolean. Marks the entire DataGrid as read-only. May also be specified at the column level. 
+`ReadOnly`: Boolean. Marks the entire DataGrid as read-only. Defaults to `0`. This is the default value of not specified at the column level. 
 
 `RowNumbers`: Boolean. Display row numbers or not.
 
@@ -95,11 +95,11 @@ The properties of the column specification namespace are:
 `Type`: The column type. This defaults to a type inferred from the Values property. Current supported
 types are Char, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and CheckBox.
 
-`ReadOnly`: the cell values the column may not be edited or changed.
+`ReadOnly`: the column is read-only. Defaults to the value of the `ReadOnly` flag for whole grid. 
 
-`CanDelete`: The column may be deleted.
+`CanDelete`: The column may be deleted. Defaults to the value of `InsertColumns`. 
 
-`CanRename`: The column may be renamed.
+`CanRename`: The column may be renamed. Defaults to the value of `InsertColumns`.
 
 `Null`: A null value. For numerics, if a null value is in the domain of the column type, then the FormatString handles how it is displayed.
 For example, the Date type uses 0 for null, and formats 0s as blank. 
