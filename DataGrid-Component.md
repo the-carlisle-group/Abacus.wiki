@@ -68,15 +68,16 @@ Often a failing test will run fine like this.
 
 `InsertRows`: Boolean. Allow or disallow row insertion. If allowed, then rows may also be moved and deleted.
 
-`InsertColumns`: Boolean. Allow or Disallow column insertion. If allowed, then columns may also be moved, renamed, or deleted.
+`InsertColumns`: Boolean. Allow or Disallow column insertion. If allowed, then columns may also be moved, renamed, or deleted, unless otherwise
+specified at the column level.
 
 **There are other read-only properties:**
 
 `IndexCell`: The row and column index into Values of the upper left corner of the visible grid. 
 
-`CurrentCell`: The row and column index into Values of the current cell.
+`ActiveCell`: The row and column index into Values of the current cell.
 
-`WindowSize`: Number of full rows and columns visible.
+`WindowSize`: Number of full rows and columns visible. (Read-only)
 
 
 ## Column Specification Namespace
@@ -142,27 +143,30 @@ OnParseRGB←{
 
 ## Methods
 
-Currently there are no methods, but we will probably want them. Properties are NOT covered by getters and setters, so we will need
-methods to take action. For example we may want to set the current cell or index cell (these are already settable on startup, but not while
-the DataGrid is up)
-
+Currently there are no methods, but we may need some. Properties are NOT covered by getters and setters, so we may need
+methods to take action. For example we may want to set the current, active cell or index cell (these are already settable on startup, but not while
+the DataGrid is up). On the other hand it may be possible to avoid implementing any methods by simply re-specifying some properties and running a `Refresh` function. This will probably not be any less efficient, as most changes will require a refresh anyway.
 
 ## Events
 
-The DataGrid supports a few events. Event handlers may be attached to events:
+The DataGrid supports events. Event handlers may be attached to events:
 
 ~~~
       g.OnCellChange←'MyFoo'  
 ~~~
 
 Events always fire and report the state of things after the event has taken place,
-unless the event is named Before[event]. For example there is `CellChange` event and
-a `BeforeCellChange` event. The left argument passed to the event handler is a reference
+unless the event is named Before[event]. For example there is a `CellChange` event and
+a `BeforeCellChange` event.  Note that events are events are explicitly NOT named in the past tense 
+in an attempt to signify that they fire after the event has taken place.  
+
+The left argument passed to the event handler is a reference
 to the DataGrid. The right argument is the event message namespace. This namespace contains
-the name of the event and other values of interest. 
+the name of the event and other values of interest. In some cases there are no other values
+of interest as the reference to the DataGrid itself has everything you need to know.
 
 If the event is a "before" event
-then the event handler may modify (to a limited extent), the event message,
+then the event handler may modify the event message (to a limited extent),
 and thus alter aspects of the event that will take place. For example, on a `BeforeCellChange`
 event, we may want to force the entered text to be uppercase, or have no spaces.
 Furthermore, the result of a "before" event handler may return a `0` to let the event occur,
@@ -170,17 +174,22 @@ or a `1` to prevent the event.
 
 Events include:
 
-`Change`: A change has occurred to the Values or Names property.
+`Refresh`: Any visible aspect of the DataGrid has changed. This could be editing a cell, scrolling, clicking to move the active cell, selecting cells,
+renaming a column, inserting row etc. (We may want a way to throttle this event)
+
+`ActiveCellChange`: The current cell location has changed.
   
-`CellChange`: A cell or range of cells has been changed by in-cell editing or cut/copy/paste.
-
-`BeforeCellChange`: A cell or range of cells is about to be changed by in-cell editing or cut/copy/paste.
-
-`CellMove`: The current cell location has changed.
-
 `Scroll`: The DataGrid has been scrolled in some way. The visible rows and columns have changed. The CellIndex property has changed.
 
 `Resize`: The DataGrid has been resized.  
+
+`CellValueChange`: The value of a cell (the Values property) or range of cells has been changed by in-cell editing or cut/copy/paste.
+
+`BeforeCellValueChange`: A cell or range of cells is about to be changed by in-cell editing or cut/copy/paste.
+
+`ColumnRename`: A column as been renamed. 
+
+`BeforeColumnRename`: A column is about to renamed.'
 
 `InsertRow`: A new row has been inserted (or added by scrolling down below the last row).
 
@@ -188,12 +197,15 @@ Events include:
 
 `DeleteRow`: A row has been deleted.
 
+`BeforeDeleteRow`: A row s about to be deleted.
+
 `InsertColumn` A new column has been inserted.
 
 `BeforeInsertColumn`: A new column is about to be inserted.
 
 `DeleteColumn`: A column has been deleted.
  
+`BeforeDeleteColumn`: A column is about to be deleted.
 
 
 
