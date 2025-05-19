@@ -143,9 +143,9 @@ OnParseRGB←{
 
 ## Methods
 
-Currently there are no methods, but we may need some. Properties are NOT covered by getters and setters, so we may need
-methods to take action. For example we may want to set the current, active cell or index cell (these are already settable on startup, but not while
-the DataGrid is up). On the other hand it may be possible to avoid implementing any methods by simply re-specifying some properties and running a `Refresh` function. This will probably not be any less efficient, as most changes will require a refresh anyway.
+There is only one method: `Refresh`.
+
+Properties are NOT covered by getters and setters, so the Refresh method must be run after one or more properties has been changed.
 
 ## Events
 
