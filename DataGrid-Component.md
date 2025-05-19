@@ -156,8 +156,8 @@ The DataGrid supports events. Event handlers may be attached to events:
 ~~~
 
 Events always fire and report the state of things after the event has taken place,
-unless the event is named Before[event]. For example there is a `CellChange` event and
-a `BeforeCellChange` event.  Note that events are events are explicitly NOT named in the past tense 
+unless the event is named Before[event]. For example there is a `CellValueChange` event and
+a `BeforeCellValueChange` event.  Note that events are events are explicitly NOT named in the past tense 
 in an attempt to signify that they fire after the event has taken place.  
 
 The left argument passed to the event handler is a reference
@@ -167,7 +167,7 @@ of interest as the reference to the DataGrid itself has everything you need to k
 
 If the event is a "before" event
 then the event handler may modify the event message (to a limited extent),
-and thus alter aspects of the event that will take place. For example, on a `BeforeCellChange`
+and thus alter aspects of the event that will take place. For example, on a `BeforeCellValueChange`
 event, we may want to force the entered text to be uppercase, or have no spaces.
 Furthermore, the result of a "before" event handler may return a `0` to let the event occur,
 or a `1` to prevent the event. 
@@ -175,7 +175,7 @@ or a `1` to prevent the event.
 Events include:
 
 `Refresh`: Any visible aspect of the DataGrid has changed. This could be editing a cell, scrolling, clicking to move the active cell, selecting cells,
-renaming a column, inserting row etc. (We may want a way to throttle this event)
+renaming a column, inserting row etc. (We may want a way to throttle this event, or maybe not even implement it.)
 
 `ActiveCellChange`: The current cell location has changed.
   
@@ -187,9 +187,9 @@ renaming a column, inserting row etc. (We may want a way to throttle this event)
 
 `BeforeCellValueChange`: A cell or range of cells is about to be changed by in-cell editing or cut/copy/paste.
 
-`ColumnRename`: A column as been renamed. 
+`RenameColumn`: A column as been renamed. 
 
-`BeforeColumnRename`: A column is about to renamed.'
+`BeforeRenameColumn`: A column is about to renamed.'
 
 `InsertRow`: A new row has been inserted (or added by scrolling down below the last row).
 
