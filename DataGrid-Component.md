@@ -31,9 +31,9 @@ Char columns support autocomplete.
 
 ## Implementation
 
-We use the HTML table element. We investigated using just `<div>`s with CSS display:grid. Both solutions perform well in terms of scrolling speed, but the table solution had a slight edge. While tables are more complex, they are of course more semantic for the task at hand, thought that may not be worth much 
-considering that the grid is virtualized, and our primary platform is the desktop. More importantly, the structure of  `<table>`, `<thead>`, `<tbody>` etc., is quite useful and would have to be somewhat emulated if a pure '<div>' solution was used. The additional tags are mot a deal breaker as we only
-render what fits on the screen, plus a little overage. Finally, tables have better grid line and border support than display:grid.       
+We use the HTML table element. We investigated using just `<div>`s with CSS `display:grid`. Both solutions perform well in terms of scrolling speed, but the table solution had a slight edge. While tables are more complex, they are of course more semantic for the task at hand, thought that may not be worth much 
+considering that the datagrid is virtualized, and our primary platform is the desktop. More importantly, the structure of  `<table>`, `<thead>`, `<tbody>` etc., is quite useful and would have to be somewhat emulated if a pure '<div>' solution was used. The additional tags are mot a deal breaker as we only
+render what fits on the screen, plus a little overage. Finally, tables have better grid line and border support than `display:grid`.       
  
 ## Running the Tests ##
 
