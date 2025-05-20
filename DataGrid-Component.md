@@ -11,7 +11,7 @@ The scroll and edit experience is designed to be as close to common spreadsheet
 applications as possible.
 
 The Abacus DataGrid is not a general purpose grid like the `⎕WC` grid, but rather a special purpose
-grid that one might (indeed we have) build on top of `⎕WC` grid.
+grid that one might build on top of `⎕WC` grid.
 
 At the Carlisle Group we have two primary uses that we are coding for. The first is viewing and manipulating
 relatively large database tables with millions of rows and/or hundreds, even thousands, of columns.
@@ -28,6 +28,12 @@ for display, verify the type, and possibly edit the type if it cannot be edited 
 In fact, the programmer may effectively add a type by simply defining the appropriate handler functions (see below).   
 
 Char columns support autocomplete.
+
+## Implementation
+
+We use the HTML table element. We investigated using just `<div>`s with CSS display:grid. Both solutions perform well in terms of scrolling speed, but the table solution had a slight edge. While tables are more complex, they are of course more semantic for the task at hand, thought that may not be worth much 
+considering that the grid is virtualized, and our primary platform is the desktop. More importantly, the structure of  `<table>`, `<thead>`, `<tbody>` etc., is quite useful and would have to be somewhat emulated if a pure '<div>' solution was used. The additional tags are mot a deal breaker as we only
+render what fits on the screen, plus a little overage. Finally, tables have better grid line and border support than display:grid.       
  
 ## Running the Tests ##
 
