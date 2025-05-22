@@ -29,6 +29,8 @@ In fact, the programmer may effectively add a type by simply defining the approp
 
 Char columns support autocomplete.
 
+The DataGrid supports multiple, editable header rows. 
+
 ## Implementation
 
 We use the HTML table element. We investigated using just `<div>`s with CSS `display:grid`. Both solutions perform well in terms of scrolling speed, but the table solution had a slight edge. While tables are more complex, they are of course more semantic for the task at hand, though that may not be worth much 
@@ -68,16 +70,21 @@ Often a failing test will run fine like this.
 
 `Columns`: a vector of column specification namespaces, containing `Name`, `Type`, etc. (See below)
 
-`ReadOnly`: Boolean. Marks the entire DataGrid as read-only. Defaults to `0`. This is the default value of not specified at the column level. 
+`HeaderValues:` A vector or matrix of column headers corresponding in shape along the last-axis to `Values`. This is optional, and defaults
+to `Columns.Name`.
 
-`RowNumbers`: Boolean. Display row numbers or not.
+`ReadOnly`: Boolean. Marks the entire Values area of the DataGrid as read-only. Defaults to `0`. This is the default value of not specified at the column level. 
 
-`InsertRows`: Boolean. Allow or disallow row insertion. If allowed, then rows may also be moved and deleted.
+`ReadOnlyHeaders`: Boolean. Marks the last header row as editable or not. Defaults to `1`.
+ 
+`RowNumbers`: Boolean. Display row numbers or not. Default to `1`.
+
+`InsertRows`: Boolean. Allow or disallow row insertion. If allowed, then rows may also be moved and deleted. Defaults to `1`.
 
 `InsertColumns`: Boolean. Allow or Disallow column insertion. If allowed, then columns may also be moved, renamed, or deleted, unless otherwise
-specified at the column level.
+specified at the column level. Defaults to `0`.
 
-`IndexCell`: The row and column index into Values of the upper left corner of the visible grid. (Maybe we should call this `TopLeftCell`)
+`TopLeftCell`: The row and column index into Values of the upper left corner of the visible grid.
 
 `ActiveCell`: The row and column index into Values of the current cell.
 
