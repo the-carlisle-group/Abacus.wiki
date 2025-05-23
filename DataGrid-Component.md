@@ -29,7 +29,11 @@ In fact, the programmer may effectively add a type by simply defining the approp
 
 Char columns support autocomplete.
 
-The DataGrid supports multiple, editable header rows. 
+An additional requirement is friction-free editing of column headers. Most of the time, if the ability to rename columns is
+required, then using a menu or shortcut key and having a dialog box pop up is sufficient and desirable. However in some cases
+it useful to be able to edit column headers just like regular cells. Related to this is the ability to have multiple row headers
+and titles for header rows. 
+ 
 
 ## Implementation
 
@@ -77,7 +81,7 @@ to `Columns.Name`.
 
 `ReadOnly`: Boolean. Marks the entire Values area of the DataGrid as read-only. Defaults to `0`. This is the default value of not specified at the column level. 
 
-`ReadOnlyHeaders`: Boolean. Marks the last header row as editable or not. Defaults to `1`.
+`EditHeader`: Boolean vector corresponding to number of rows in the header, indicating  Marks the last header row as editable or not. Defaults to `1`.
  
 `RowNumbers`: Boolean. Display row numbers or not. Default to `1`.
 
