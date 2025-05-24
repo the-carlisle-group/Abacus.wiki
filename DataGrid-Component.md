@@ -77,7 +77,7 @@ Often a failing test will run fine like this.
 `HeaderValues:` A vector or matrix of column headers corresponding in shape along the last-axis to `Values`. This is optional, and defaults
 to `Columns.Name`.
 
-`Headers`: a vector of column specification namespaces, containing `Title`, `ReadOnly`, etc. (See below).
+`Headers`: a vector of header specification namespaces, one for each header row, containing `Title`, `ReadOnly`, etc. (See below).
  
 `ReadOnly`: Boolean. Marks the entire Values area of the DataGrid as read-only. Defaults to `0`. This is the default value of not specified at the column level. 
  
