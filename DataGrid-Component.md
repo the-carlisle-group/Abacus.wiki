@@ -170,11 +170,13 @@ corresponding to the number of rows in HeaderValues property.
 The properties of the header specification namespace are:
 
 `Title`: A title for the header row. For a typical DataGrid with a one-row header, this is the value placed in the upper left corner of the grid,
-above the row numbers. Header row titles will only display if `RowNumbers` is set to 1.  Defaults to an empty vector.
+above the row numbers. Header row titles will only display if `RowNumbers` is set to `1`.  Defaults to an empty vector.
 
 `ReadOnly`: Indicates whether or not header row titles may be edited in-cell like regular values.
-Default to 1. This is independent of column renaming. It is
+Default to `1`. This is independent of column renaming. It is
 left up to the calling application to decide if editing a header row renames the column.   
+
+`List`: A list of char vectors for autocomplete. Only applicable if ReadOnly is `0`.
 
 ## Methods
 
@@ -242,10 +244,7 @@ renaming a column, inserting row etc. (We may want a way to throttle this event,
  
 `BeforeDeleteColumn`: A column is about to be deleted.
 
+`BeforeHeaderValyeChange`:
 
-
-
-
-
- 
+`HeaderValueChange`:
   
