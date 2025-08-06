@@ -1,7 +1,7 @@
 The following code assumes the Abacus API is instantiated as `A`, that is:
 
 ~~~apl
-      H←#.Abacus.Main 
+      A←#.Abacus.Main 
 ~~~
 
 The `NewRule` function creates a new CSS rule for a selector:
