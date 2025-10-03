@@ -72,10 +72,7 @@ Often a failing test will run fine like this.
 
 `Columns`: a vector of column specification namespaces, containing `Name`, `Type`, Value, etc. (See below)
 
-`HeaderValues:` A vector or matrix of column headers corresponding in shape along the last-axis to `Values`. This is optional, and defaults
-to `Columns.Name`.
 
-`Headers`: a vector of header specification namespaces, one for each header row, containing `Title`, `ReadOnly`, etc. (See below).
  
 `ReadOnly`: Boolean. Marks the entire Values area of the DataGrid as read-only. Defaults to `0`. This is the default value of not specified at the column level. 
  
@@ -110,7 +107,11 @@ types are Char, VarChar, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and 
 the Value property is provided, they must correspond. If no type and no value is provided, the type defaults to VarChar.
 If no type is provided but a Value property is provided, the type is inferred from the value.   
 
-`Value`: The values in the column. Must all be the same length. 
+`Value`: The values in the column. Must all be the same length.
+
+`HeaderValues`: Specifies column titles. This defaults to `Name`. For multi-row headers, may be a vector of vectors.
+
+`HeaderRowTitles`: Specifies title or titles in the upper left corner. Defaults to empty/blank.  
 
 `ReadOnly`: the column is read-only. Defaults to the value of the `ReadOnly` flag for whole grid. 
 
