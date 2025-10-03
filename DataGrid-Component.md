@@ -72,8 +72,6 @@ Often a failing test will run fine like this.
 
 `Columns`: a vector of column specification namespaces, containing `Name`, `Type`, Value, etc. (See below)
 
-
- 
 `ReadOnly`: Boolean. Marks the entire Values area of the DataGrid as read-only. Defaults to `0`. This is the default value of not specified at the column level. 
  
 `RowNumbers`: Boolean. Display row numbers or not. Default to `1`.
@@ -82,6 +80,11 @@ Often a failing test will run fine like this.
 
 `InsertColumns`: Boolean. Allow or Disallow column insertion. If allowed, then columns may also be moved, renamed, or deleted, unless otherwise
 specified at the column level. Defaults to `0`.
+
+`RowMinimum`: Minimum number of rows to display regardless of data size. Only applicable if InsertRows is 1. This just
+gives nice grid lines when the grid is empty or very small. When deleting rows, a new empty row is appended if necessary
+to keep the minimum 
+ 
 
 `TopLeftCell`: The row and column index into Values of the upper left corner of the visible grid.
 
