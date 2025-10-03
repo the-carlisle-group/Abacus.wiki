@@ -70,9 +70,7 @@ Often a failing test will run fine like this.
 
 **User settable properties include:**
 
-`Values`: a matrix or in inverted form, a vector of numeric vectors.
-
-`Columns`: a vector of column specification namespaces, containing `Name`, `Type`, etc. (See below)
+`Columns`: a vector of column specification namespaces, containing `Name`, `Type`, Value, etc. (See below)
 
 `HeaderValues:` A vector or matrix of column headers corresponding in shape along the last-axis to `Values`. This is optional, and defaults
 to `Columns.Name`.
@@ -97,20 +95,22 @@ specified at the column level. Defaults to `0`.
 
 ## Column Specification Namespace
 
-The `Columns` property is a vector of of column specification namespaces,
-corresponding to the columns in the Values property. 
+The `Columns` property is a vector of column specification namespaces, one for each column. 
     
 The column specification namespace contains various properties, all of which default and may be omitted.
-In fact, the entire Columns property may be left unspecified, and will default, though that is unlikely to
-be useful in practice. Most of the time the programmer will probably want to specify the column name, 
-the column type, and perhaps a format string here or there. Otherwise the defaults should generally suffice. 
+Most of the time the programmer will probably want to specify the column name, value,
+type, and perhaps a format string here or there. Otherwise the defaults should generally suffice. 
 
 The properties of the column specification namespace are:
 
 **`Name`**: The column name. This defaults to spreadsheet-style column names A, B, C, etc. 
 
-`Type`: The column type. This defaults to a type inferred from the Values property. Current supported
-types are Char, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and CheckBox.
+`Type`: The column type. Current supported
+types are Char, VarChar, Int, Float, Date, Dec[1,2,3], Select, MultiSelect, and CheckBox. If the type is provided and  
+the Value property is provided, they must correspond. If no type and no value is provided, the type defaults to VarChar.
+If no type is provided but a Value property is provided, the type is inferred from the value.   
+
+`Value`: The values in the column. Must all be the same length. 
 
 `ReadOnly`: the column is read-only. Defaults to the value of the `ReadOnly` flag for whole grid. 
 
